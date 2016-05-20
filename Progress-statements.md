@@ -1,6 +1,3 @@
-Progress statements
-===================
-
 By stating the progress of a job at specific points in the code,
 DP2 clients can display a progressbar or a percentage to the end-user.
 
