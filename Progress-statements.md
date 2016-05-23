@@ -5,11 +5,12 @@ Due to the nature of XProc and XSLT, there is not always a clear
 execution order of the different parts of a script. So the way
 to state progress in Pipeline 2 is to state the amount of work
 that you expect will take place until the next progress
-statement arrives. This amount of work is stated as a percentage.
+statement arrives.
+
 In addition, when stating the expected amount of work that will
 take place, another "level" of progress statements can be added,
 which will allow you to further refine the
-progress information.
+progress information and reuse them across scripts in a modular way.
 
 For instance, say you have the script `px:dtbook-to-epub3`, then
 you can state the following:
