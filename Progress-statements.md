@@ -61,7 +61,11 @@ From XSLT, messages can be sent to the execution log by using the
 **NOTE**: There is currently no mechanism to send messages to the execution
 log from Java. See: https://github.com/daisy/pipeline-issues/issues/477
 
-- The `PROGRESS` is either a percentage or a fraction. Only integers are allowed.
+- The `PROGRESS` is a fraction on the form `NUMERATOR/DENOMINATOR`.
+  Both the numerator and denominator must be integers.
+  The denominator part can be omitted, in which case the denominator
+  will default to 100 so that the number in practice represents a percentage
+  (`[progress 5]` = 5%, `[progress 5/50]` = 10%).
 - for public XProc steps, use the step type including the namespace prefix,
   such as `px:dtbook-to-pef`.
 - for public XSLTs, use the filename of the XSLT, such as `dtbook-to-pef.xsl`.
