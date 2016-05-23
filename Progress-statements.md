@@ -44,12 +44,16 @@ are progress statements:
 [progress NAME PROGRESS SUBNAME]
 ```
 
+### XProc
+
 From XProc, messages can be sent to the execution log by using the
 `px:message` step:
 
 ```
 <px:message message="[progress NAME PROGRESS SUBNAME]"/>
 ```
+
+### XSLT
 
 From XSLT, messages can be sent to the execution log by using the
 `xsl:message` step:
@@ -58,14 +62,45 @@ From XSLT, messages can be sent to the execution log by using the
 <xsl:message select="'[progress NAME PROGRESS SUBNAME]'"/>
 ```
 
-**NOTE**: There is currently no mechanism to send messages to the execution
+### Java
+
+There is currently no mechanism to send messages to the execution
 log from Java. See: https://github.com/daisy/pipeline-issues/issues/477
 
-- The `PROGRESS` is a fraction on the form `NUMERATOR/DENOMINATOR`.
-  Both the numerator and denominator must be integers.
-  The denominator part can be omitted, in which case the denominator
-  will default to 100 so that the number in practice represents a percentage
-  (`[progress 5]` = 5%, `[progress 5/50]` = 10%).
+### The progress syntax
+
+```
+[progress NAME PROGRESS SUBNAME]
+```
+
+#### PROGRESS
+
+The `PROGRESS` is a fraction on the form `NUMERATOR/DENOMINATOR`.
+Both the numerator and denominator must be integers.
+The denominator part can be omitted, in which case the denominator
+will default to 100 so that the number in practice represents a percentage
+(`[progress 5]` = 5%, `[progress 5/50]` = 10%).
+
+<small>(It is also possible to use a ranged `PROGRESS` on the form `FROM-TO`,
+where `FROM` and `TO` are integers in the range `[0,100]`. This is a way of stating
+that the current progress is `FROM` % and the next step will take `TO-FROM` % of
+the current progress. However, this is rarely useful, since this requires you to
+know the current progress.)</small>
+
+#### NAME and SUBNAME
+
+`NAME` is the name of the current progress level.
+`SUBNAME` is the name of the next progress level.
+The top-level progress level does not have a `NAME`.
+
+`SUBNAME` is optional, but recommended.
+Progress statements whose `NAME` does not equal
+the `SUBNAME` of the first preceding progress
+statement with a `NAME` different than itself are ignored.
+(Unless the `NAME` is empty.)
+
+##### Conventions
+
 - for public XProc steps, use the step type including the namespace prefix,
   such as `px:dtbook-to-pef`.
 - for public XSLTs, use the filename of the XSLT, such as `dtbook-to-pef.xsl`.
@@ -76,19 +111,8 @@ log from Java. See: https://github.com/daisy/pipeline-issues/issues/477
   `dtbook-to-pef.xsl.iterate-paragraphs` or
   `org.daisy.saxon.functions.file.FileExists.exists.iterate-files`.
 - most importantly, there cannot be two progress statements with the same `NAME`
-  at different levels. This also means that recursive structions should not use
-  progress statements.
-- `NAME` can be empty, however an empty string should only be used in the main
-  XProc script due to the recursion limitation mentioned above.
-- `SUBNAME` is optional, but recommended. `SUBNAME` declares what the name of
-  the next progress level is. Any following messages with a name other than
-  `NAME` or `SUBNAME` will be ignored.
-- It is also possible to use a ranged `PROGRESS` on the form `FROM-TO`,
-  where `FROM` and `TO` are integers in the range `[0,100]`. This is a way of stating
-  that the current progress is `FROM` % and the next step will take `TO-FROM` % of
-  the current progress. However, this is rarely useful, since this requires you to
-  know the current progress.
-
+  at different levels. This means that care must be taken when using progress
+  statements within recursive processes.
 
 ### Example
 
