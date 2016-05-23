@@ -112,8 +112,12 @@ statement with a `NAME` different than itself are ignored.
   `dtbook-to-pef.xsl.iterate-paragraphs` or
   `org.daisy.saxon.functions.file.FileExists.exists.iterate-files`.
 - most importantly, there cannot be two progress statements with the same `NAME`
-  at different levels. This means that care must be taken when using progress
-  statements within recursive processes.
+  at different levels because there would be no way to know which of the two levels
+  the progress statement belongs to. In case this does occur, it is always
+  assumed that the progress statement belongs to the top-most level of the two.
+  This means that special care must be taken when using progress
+  statements within recursive processes (i.e. don't create a new level for each
+  recursion).
 
 ### Example
 
