@@ -100,6 +100,14 @@ the `SUBNAME` of the first preceding progress
 statement with a `NAME` different than itself are ignored.
 (Unless the `NAME` is empty.)
 
+Note that there cannot be two progress statements with
+the same `NAME` at different levels because there would
+be no way to know which of the two levels the progress
+statement belongs to. In case this does occur, it is always
+assumed that the progress statement belongs to the top-most
+level of the two. For recursive steps/templates/methods this
+means that you should not create a new level for each recursion.
+
 ##### Conventions
 
 - for public XProc steps, use the step type including the namespace prefix,
@@ -111,13 +119,6 @@ statement with a `NAME` different than itself are ignored.
   append a descriptive string, such as `px:dtbook-to-pef.check-arguments`,
   `dtbook-to-pef.xsl.iterate-paragraphs` or
   `org.daisy.saxon.functions.file.FileExists.exists.iterate-files`.
-- most importantly, there cannot be two progress statements with the same `NAME`
-  at different levels because there would be no way to know which of the two levels
-  the progress statement belongs to. In case this does occur, it is always
-  assumed that the progress statement belongs to the top-most level of the two.
-  This means that special care must be taken when using progress
-  statements within recursive processes (i.e. don't create a new level for each
-  recursion).
 
 ### Example
 
