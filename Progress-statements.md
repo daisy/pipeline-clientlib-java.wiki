@@ -54,6 +54,13 @@ From XProc, messages can be sent to the execution log by using the
 <px:message message="[progress NAME PROGRESS SUBNAME]"/>
 ```
 
+If the following step contains pipes, for instance if the result of
+another step is piped into a port or an option of the step you
+are writing a progress message for, then you will want to use
+`cx:depends-on` on `<px:message>` to make sure that no other progress
+messages from the current XProc file are sent to the execution log
+before the step you are writing a progress message for finishes.
+
 ### XSLT
 
 From XSLT, messages can be sent to the execution log by using the
